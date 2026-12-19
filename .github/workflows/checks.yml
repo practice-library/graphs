@@ -97,7 +97,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.targets) }}
-    uses: practice-library/.github/.github/workflows/schema-check.yml@fa14c82916585c4e3357985a0433e60123f3b91d # v3.1.0
+    uses: practice-library/.github/.github/workflows/schema-check.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
     # Every key a check.json row may carry, so none is dropped (the consumer kit of practice-library/.github).
     with:
       schema: ${{ matrix.schema }}
