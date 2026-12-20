@@ -1,6 +1,6 @@
-# practice-library/.github v3.1.0
+# practice-library/.github v4.0.1
 
-Files copied unchanged from https://github.com/practice-library/.github at tag v3.1.0 (commit fa14c82916585c4e3357985a0433e60123f3b91d), so a check here can resolve them by `$id`:
+Files copied unchanged from https://github.com/practice-library/.github at tag v4.0.1 (commit b5c28bd3e0a52349aa0add203ebcff993a2a1c7d), so a check here can resolve them by `$id`:
 
 - The sources contract, in `spec/sources/` of this folder, with `$id` `https://github.com/practice-library/.github/spec/sources/schema.json`, which `policy/check.json` names in `resolve` and `resolve-ids`.
 
