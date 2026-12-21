@@ -1,8 +1,9 @@
 {
   "org": {
     "repo": "practice-library/.github",
-    "sha": "fa14c82916585c4e3357985a0433e60123f3b91d",
-    "ref": "v3.1.0",
+    "_shaSource": "E16 source: org pin v4.0.1, dependabot-managed",
+    "sha": "b5c28bd3e0a52349aa0add203ebcff993a2a1c7d",
+    "ref": "v4.0.1",
     "maintainer": "@practice-library/maintainers",
     "trustedAuthors": [
       "practice-library[bot]"

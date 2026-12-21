@@ -12,7 +12,7 @@ permissions:
   pull-requests: write
 jobs:
   automerge:
-    uses: @@org.repo@@/.github/workflows/automerge.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/automerge.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
     with:
       trusted-authors: '@@org.trustedAuthors@@'
       merge-method: @@org.mergeMethod@@
