@@ -85,6 +85,7 @@ jobs:
         run: python3 scripts/sources-check.py
 
   discover:
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/discover.yml@@@org.sha@@ # @@org.ref@@
     with:
       check: schema-check
@@ -96,6 +97,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.targets) }}
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/schema-check.yml@@@org.sha@@ # @@org.ref@@
     # Every key a check.json row may carry, so none is dropped (the consumer kit of @@org.repo@@).
     with:
@@ -109,12 +111,14 @@ jobs:
       resolve-ids: ${{ matrix.resolve-ids }}
 
   leak-scan:
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/leak-scan.yml@@@org.sha@@ # @@org.ref@@
 
   denylist:
     permissions:
       contents: read
       pull-requests: read
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@
     with:
       guard: denylist
@@ -123,6 +127,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@
     with:
       guard: removed-paths
@@ -131,6 +136,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@
     with:
       guard: release-note
@@ -139,6 +145,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@
     with:
       guard: schema-loosening
@@ -146,6 +153,7 @@ jobs:
   gate:
     if: always()
     needs: @@gate.needs@@
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/gate.yml@@@org.sha@@ # @@org.ref@@
     with:
       needs: ${{ toJSON(needs) }}

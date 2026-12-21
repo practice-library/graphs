@@ -1,6 +1,7 @@
 {
   "org": {
     "repo": "practice-library/.github",
+    "//sha": "E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit",
     "sha": "b5c28bd3e0a52349aa0add203ebcff993a2a1c7d",
     "ref": "v4.0.1",
     "maintainer": "@practice-library/maintainers",

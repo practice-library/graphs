@@ -12,6 +12,7 @@ permissions:
   pull-requests: write
 jobs:
   automerge:
+    # E16 source: git ls-remote @@org.repo@@ refs/tags/@@org.ref@@ gives this commit
     uses: @@org.repo@@/.github/workflows/automerge.yml@@@org.sha@@ # @@org.ref@@
     with:
       trusted-authors: '@@org.trustedAuthors@@'
