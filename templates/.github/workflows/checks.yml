@@ -85,7 +85,7 @@ jobs:
         run: python3 scripts/sources-check.py
 
   discover:
-    uses: @@org.repo@@/.github/workflows/discover.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/discover.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
     with:
       check: schema-check
 
@@ -96,7 +96,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.targets) }}
-    uses: @@org.repo@@/.github/workflows/schema-check.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/schema-check.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
     # Every key a check.json row may carry, so none is dropped (the consumer kit of @@org.repo@@).
     with:
       schema: ${{ matrix.schema }}
@@ -109,13 +109,13 @@ jobs:
       resolve-ids: ${{ matrix.resolve-ids }}
 
   leak-scan:
-    uses: @@org.repo@@/.github/workflows/leak-scan.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/leak-scan.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
 
   denylist:
     permissions:
       contents: read
       pull-requests: read
-    uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
     with:
       guard: denylist
 
@@ -123,7 +123,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
     with:
       guard: removed-paths
 
@@ -131,7 +131,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
     with:
       guard: release-note
 
@@ -139,13 +139,13 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/guard.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
     with:
       guard: schema-loosening
 
   gate:
     if: always()
     needs: @@gate.needs@@
-    uses: @@org.repo@@/.github/workflows/gate.yml@@@org.sha@@ # @@org.ref@@
+    uses: @@org.repo@@/.github/workflows/gate.yml@@@org.sha@@ # @@org.ref@@ E16 source: org pin, policy/constants.json org.sha
     with:
       needs: ${{ toJSON(needs) }}
